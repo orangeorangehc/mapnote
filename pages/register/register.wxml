@@ -1,0 +1,37 @@
+<view class="register-page">
+  <view class="section">
+    <text class="title">首次登录，请完成注册</text>
+    <view class="field">
+      <text class="label">手机号</text>
+      <input placeholder="请输入手机号码" type="number" maxlength="11" data-field="phone" bindinput="handleInput" value="{{phone}}"></input>
+    </view>
+    <view class="field code-field">
+      <view class="code-input">
+        <text class="label">验证码</text>
+        <input placeholder="输入4位验证码" maxlength="4" data-field="code" bindinput="handleInput" value="{{code}}"></input>
+      </view>
+      <button class="code-btn" size="mini" bindtap="handleSendCode" disabled="{{countdown>0}}">
+        {{countdown>0 ? countdown + 's' : '获取验证码'}}
+      </button>
+    </view>
+    <view class="otp-box">
+      <block wx:for="{{codeSlots}}" wx:key="index">
+        <view class="otp-cell">{{item}}</view>
+      </block>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="field">
+      <text class="label">设置密码</text>
+      <input password placeholder="至少6位" data-field="password" bindinput="handleInput" value="{{password}}"></input>
+    </view>
+    <view class="field">
+      <text class="label">确认密码</text>
+      <input password placeholder="再次输入密码" data-field="confirmPassword" bindinput="handleInput" value="{{confirmPassword}}"></input>
+    </view>
+  </view>
+
+  <button class="submit" type="primary" bindtap="handleRegister">注册</button>
+</view>
+

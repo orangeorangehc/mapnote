@@ -1,0 +1,85 @@
+<view class="detail-page" wx:if="{{spot}}">
+  <view wx:if="{{spot.snapshot}}" class="snapshot-box" bindtap="previewSnapshot">
+    <image class="snapshot" src="{{spot.snapshot}}" mode="aspectFill"></image>
+    <view class="snapshot-mask">
+      <text>景点快照 · 点击查看大图</text>
+    </view>
+  </view>
+  <view wx:else class="snapshot-placeholder">
+    <text>暂无图片</text>
+  </view>
+
+  <view class="base-info {{spot.snapshot ? 'with-cover' : 'no-cover'}}">
+    <view class="title-row">
+      <text class="name">{{spot.name || '未命名景点'}}</text>
+      <text class="rating" wx:if="{{spot.rating > 0}}">⭐ {{spot.rating}}</text>
+    </view>
+    <text class="address">{{spot.address || '位置信息待完善'}}</text>
+    <view class="keywords" wx:if="{{spot.keywords && spot.keywords.length > 0}}">
+      <text wx:for="{{spot.keywords}}" wx:key="*this" class="keyword" data-word="{{item}}" bindtap="handleKeywordTap">
+        {{item}}
+      </text>
+    </view>
+  </view>
+
+  <view class="review-card" wx:if="{{spot.review}}">
+    <text class="section-title">近期评价</text>
+    <text class="review-text">{{spot.review}}</text>
+  </view>
+
+  <view class="comment-section">
+    <view class="section-header">
+      <text class="section-title">评论区</text>
+      <text class="section-sub">共 {{spot.comments.length || 0}} 条</text>
+    </view>
+    <block wx:if="{{spot.comments.length}}">
+      <block wx:for="{{spot.comments}}" wx:key="id">
+        <view class="comment-card" id="{{item.id}}">
+          <view class="comment-header">
+            <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+            <view class="meta">
+              <text class="user">{{item.user}}</text>
+              <text class="tag {{item.recommend ? 'recommend' : 'not'}}">{{item.recommend ? '推荐' : '不推荐'}}</text>
+            </view>
+            <view class="action-bar">
+              <text class="reply-btn" data-id="{{item.id}}" bindtap="openReply">回复</text>
+              <text class="like" data-id="{{item.id}}" bindtap="likeComment">👍 {{item.likes || 0}}</text>
+            </view>
+          </view>
+          <view class="comment-body">{{item.content}}</view>
+          <view class="comment-images" wx:if="{{item.images && item.images.length}}">
+            <image wx:for="{{item.images}}" wx:key="*this" src="{{item}}" mode="aspectFill"></image>
+          </view>
+          <view class="reply" wx:for="{{item.replies}}" wx:key="id">
+            <text class="reply-user">{{item.user}}：</text>{{item.content}}
+            <text class="reply-time">{{item.createdAt}}</text>
+          </view>
+        </view>
+      </block>
+    </block>
+    <view class="empty" wx:else>暂无评论，快来抢沙发</view>
+  </view>
+
+  <view class="toolbar">
+    <button class="{{isCheckedIn ? 'checked' : ''}}" bindtap="goCheckIn">
+      {{isCheckedIn ? '已打卡' : '打卡'}}
+    </button>
+    <button class="{{isFavorite ? 'active' : ''}}" bindtap="toggleFavorite">
+      {{isFavorite ? '已收藏' : '收藏'}}
+    </button>
+    <button type="primary" bindtap="goComment">评论</button>
+    <button class="danger" wx:if="{{canDelete}}" bindtap="deleteSpot">删除</button>
+  </view>
+
+  <view class="reply-mask" wx:if="{{replyVisible}}" bindtap="closeReply">
+    <view class="reply-panel" catchtap="noop">
+      <view class="reply-title">回复 {{replyTarget.user}}</view>
+      <textarea class="reply-input" placeholder="写下你的回复..." value="{{replyContent}}" bindinput="handleReplyInput" maxlength="200"></textarea>
+      <view class="reply-actions">
+        <button size="mini" bindtap="closeReply">取消</button>
+        <button size="mini" type="primary" bindtap="submitReply">发送</button>
+      </view>
+    </view>
+  </view>
+</view>
+

@@ -1,0 +1,68 @@
+<view class="mark-page">
+  <view class="notice" wx:if="{{mode==='select'}}">
+    <view class="title">当前位置附近的景点</view>
+    <view class="desc">如果您想标记其中之一，点击即可进入详情</view>
+  </view>
+
+  <view wx:if="{{mode==='select'}}">
+    <block wx:if="{{nearbySpots.length > 0}}">
+      <view class="spot-list">
+        <view class="spot-item" wx:for="{{nearbySpots}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseExisting">
+          <view class="spot-name">{{item.name}}</view>
+          <view class="spot-address">{{item.address}}</view>
+        </view>
+      </view>
+    </block>
+    <view class="empty" wx:else>
+      <text>暂无匹配景点</text>
+    </view>
+
+    <view class="divider-line">
+      <view class="line"></view>
+      <view class="divider-text" bindtap="switchToNew">不，我想要标记一个新的地点</view>
+      <view class="line"></view>
+    </view>
+  </view>
+
+  <view class="form-container" wx:if="{{mode==='new'}}">
+    <view class="form-header">
+      <view class="form-title">标记新地点</view>
+      <view class="form-desc">请填写以下信息完成标记</view>
+    </view>
+    <view class="form">
+      <view class="field">
+        <view class="label">景点图片</view>
+        <view class="snapshot-uploader">
+          <view class="thumb" wx:if="{{form.snapshot}}">
+            <image src="{{form.snapshot}}" mode="aspectFill"></image>
+            <text class="close" bindtap="removeSnapshot">×</text>
+          </view>
+          <view class="upload-btn" wx:else bindtap="chooseSnapshot">
+            <text class="plus">＋</text>
+            <text class="upload-text">上传图片</text>
+          </view>
+        </view>
+        <view class="tips">建议上传实景照片，尺寸不超过5MB</view>
+      </view>
+      <view class="field">
+        <view class="label">景点名称 <text class="required">*</text></view>
+        <input class="input" placeholder="请输入景点名称" data-field="name" bindinput="handleInput" value="{{form.name}}" />
+      </view>
+      <view class="field">
+        <view class="label">位置描述 <text class="required">*</text></view>
+        <input class="input" placeholder="例如：XX路XX号" data-field="address" bindinput="handleInput" value="{{form.address}}" />
+      </view>
+      <view class="field">
+        <view class="label">景点简介 / 特殊评论 <text class="required">*</text></view>
+        <textarea class="textarea" placeholder="描述亮点、体验、推荐理由等..." data-field="desc" bindinput="handleInput" value="{{form.desc}}" maxlength="500" />
+        <view class="char-count">{{form.desc.length}}/500</view>
+      </view>
+      <view class="field">
+        <view class="label">关键词（可用逗号或空格分隔）</view>
+        <input class="input" placeholder="如：日落 网红 露营 拍照" data-field="keywords" bindinput="handleInput" value="{{form.keywords}}" />
+      </view>
+      <button class="submit-btn" type="primary" bindtap="submitMark">提交标记</button>
+    </view>
+  </view>
+</view>
+

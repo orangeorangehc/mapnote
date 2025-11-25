@@ -1,0 +1,27 @@
+<view class="comment-page">
+  <view class="field">
+    <text class="label">写下你的感受</text>
+    <textarea placeholder="分享体验、路线、避坑提示..." value="{{content}}" bindinput="handleInput"></textarea>
+  </view>
+  <view class="field">
+    <text class="label">推荐度</text>
+    <view class="options">
+      <view class="option {{recommend ? 'active' : ''}}" data-value="true" bindtap="toggleRecommend">推荐</view>
+      <view class="option {{!recommend ? 'active' : ''}}" data-value="false" bindtap="toggleRecommend">不推荐</view>
+    </view>
+  </view>
+  <view class="field">
+    <text class="label">上传图片（最多3张）</text>
+    <view class="images">
+      <block wx:for="{{images}}" wx:key="*this">
+        <view class="img-wrapper">
+          <image src="{{item}}" mode="aspectFill"></image>
+          <text class="close" data-index="{{index}}" bindtap="removeImage">×</text>
+        </view>
+      </block>
+      <view class="uploader" wx:if="{{images.length < 3}}" bindtap="chooseImage">+</view>
+    </view>
+  </view>
+  <button class="submit" type="primary" bindtap="submit">发布评论</button>
+</view>
+

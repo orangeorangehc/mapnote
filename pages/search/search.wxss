@@ -1,0 +1,63 @@
+.search-page {
+  padding: 24rpx;
+  background: #f7f8fa;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.search-input {
+  background: #fff;
+  border-radius: 999rpx;
+  padding: 16rpx 24rpx;
+  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 24rpx;
+}
+
+.search-input input {
+  font-size: 30rpx;
+}
+
+.result-list {
+  height: calc(100vh - 160rpx);
+}
+
+.result-item {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 26rpx rgba(0, 0, 0, 0.05);
+}
+
+.name {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.address {
+  color: #7a808c;
+  font-size: 26rpx;
+  margin-bottom: 12rpx;
+}
+
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.keyword {
+  padding: 6rpx 18rpx;
+  background: rgba(31, 102, 255, 0.1);
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  color: #1f66ff;
+}
+
+.empty {
+  text-align: center;
+  color: #a0a8b3;
+  margin-top: 120rpx;
+}
+

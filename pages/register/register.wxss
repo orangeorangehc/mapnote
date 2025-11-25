@@ -1,0 +1,81 @@
+.register-page {
+  padding: 32rpx;
+  background: #f7f8fa;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.section {
+  background: #fff;
+  border-radius: 28rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 12rpx 40rpx rgba(19, 33, 68, 0.05);
+}
+
+.title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a1f36;
+  margin-bottom: 24rpx;
+  display: block;
+}
+
+.field {
+  margin-top: 24rpx;
+}
+
+.label {
+  font-size: 26rpx;
+  color: #4e5969;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+input {
+  padding: 12rpx 0;
+  font-size: 30rpx;
+  border-bottom: 2rpx solid #edf1f4;
+}
+
+.code-field {
+  display: flex;
+  align-items: flex-end;
+  gap: 16rpx;
+}
+
+.code-input {
+  flex: 1;
+}
+
+.code-btn {
+  min-width: 180rpx;
+  background: #1f66ff;
+  color: #fff;
+}
+
+.otp-box {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 24rpx;
+}
+
+.otp-cell {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 20rpx;
+  border: 2rpx dashed #d0d6e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1f66ff;
+}
+
+.submit {
+  background: linear-gradient(135deg, #1f66ff, #3f8dff);
+  border: none;
+  margin-top: 16rpx;
+}
+

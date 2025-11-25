@@ -1,0 +1,62 @@
+.fav-page {
+  padding: 24rpx;
+  background: #f7f8fa;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.spot-card {
+  background: #fff;
+  border-radius: 28rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.05);
+}
+
+.snapshot {
+  width: 100%;
+  height: 260rpx;
+}
+
+.content {
+  padding: 24rpx;
+}
+
+.title {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.address {
+  color: #666;
+  font-size: 26rpx;
+  margin-bottom: 12rpx;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.tag {
+  padding: 6rpx 18rpx;
+  background: rgba(31, 102, 255, 0.1);
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  color: #1f66ff;
+}
+
+.remove {
+  margin: 0 24rpx 24rpx;
+  border: 2rpx solid #e5e6eb;
+  color: #a0a8b3;
+}
+
+.empty {
+  margin-top: 200rpx;
+  text-align: center;
+  color: #a0a8b3;
+}
+

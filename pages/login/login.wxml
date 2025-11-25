@@ -1,0 +1,42 @@
+<view class="login-page">
+  <view class="hero">
+    <view class="avatar-card" bindtap="handleAvatarTap">
+      <image class="avatar" src="{{avatarUrl}}" mode="aspectFill"></image>
+      <view class="nickname">{{nickName}}</view>
+      <text class="caption">点击头像与名称，可授权或自定义</text>
+    </view>
+  </view>
+
+  <view class="form-card">
+    <view class="field">
+      <text class="label">账号</text>
+      <input class="input" data-field="account" value="{{account}}" placeholder="请输入注册使用的手机号" bindinput="handleFieldInput"></input>
+    </view>
+    <view class="field">
+      <text class="label">密码</text>
+      <input class="input" password data-field="password" value="{{password}}" placeholder="请输入密码" bindinput="handleFieldInput"></input>
+    </view>
+
+    <view class="link-row">
+      <text class="register-link" bindtap="goRegister">首次登录，进行注册</text>
+      <text class="forget-link" bindtap="goReset">忘记密码</text>
+    </view>
+
+    <button class="login-btn" type="primary" loading="{{loading}}" bindtap="handleLogin">登录</button>
+    <text class="error" wx:if="{{tips}}">{{tips}}</text>
+  </view>
+
+  <view class="custom-mask" wx:if="{{customEditorVisible}}" bindtap="closeCustomEditor">
+    <view class="custom-panel" catchtap="noop">
+      <text class="panel-title">自定义头像昵称</text>
+      <view class="custom-avatar" bindtap="handleChooseAvatar">
+        <image src="{{customAvatar || avatarUrl}}" mode="aspectFill"></image>
+        <text>点击更换头像</text>
+      </view>
+      <input class="panel-input" placeholder="请输入昵称" value="{{customNickName}}" bindinput="handleCustomNickInput"></input>
+      <button class="panel-btn" type="primary" bindtap="saveCustomProfile">保存</button>
+      <button class="panel-btn ghost" bindtap="closeCustomEditor">取消</button>
+    </view>
+  </view>
+</view>
+

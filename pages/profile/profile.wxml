@@ -1,0 +1,84 @@
+<view class="profile-page">
+  <view class="info-card">
+    <image class="avatar" src="{{profile.avatarUrl}}" mode="aspectFill"></image>
+    <view class="info">
+      <text class="name">{{profile.nickName || '未登录游客'}}</text>
+      <button class="edit-btn" size="mini" bindtap="editProfile">编辑资料</button>
+    </view>
+  </view>
+
+  <view class="hero-card">
+    <view class="hero-left">
+      <view class="hero-badge">旅途日记</view>
+      <text class="hero-greeting">{{heroGreeting}}</text>
+      <view class="hero-stats">
+        <view class="stat-item">
+          <text class="stat-value">{{heroStats.spots}}</text>
+          <text class="stat-label">景点收录</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{heroStats.favorites}}</text>
+          <text class="stat-label">我的收藏</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{heroStats.markers}}</text>
+          <text class="stat-label">我的标记</text>
+        </view>
+      </view>
+    </view>
+    <image class="hero-avatar" src="{{heroAvatar}}" mode="aspectFill"></image>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{activeTab==='comments'?'active':''}}" data-tab="comments" bindtap="switchTab">我发布的</view>
+    <view class="tab {{activeTab==='markers'?'active':''}}" data-tab="markers" bindtap="switchTab">我标记的</view>
+  </view>
+
+  <scroll-view scroll-y class="list-box">
+    <block wx:if="{{activeTab==='comments'}}">
+      <block wx:if="{{myComments.length}}">
+        <block wx:for="{{myComments}}" wx:key="id">
+          <view class="card" data-spot-id="{{item.spotId}}" data-comment-id="{{item.id}}" bindtap="openComment">
+            <view class="card-title">{{item.spotName}}</view>
+            <view class="card-content">{{item.content}}</view>
+            <view class="card-meta">
+              <text>{{item.recommend ? '推荐' : '不推荐'}}</text>
+              <text>{{item.createdAt}}</text>
+            </view>
+          </view>
+        </block>
+      </block>
+      <view class="empty" wx:else>暂无发布内容</view>
+    </block>
+
+    <block wx:elif="{{activeTab==='markers'}}">
+      <block wx:if="{{myMarkers.length}}">
+        <block wx:for="{{myMarkers}}" wx:key="id">
+          <view class="card" data-spot-id="{{item.spotId}}" bindtap="openMarker">
+            <view class="card-title">{{item.name}}</view>
+            <view class="card-content">{{item.desc}}</view>
+            <view class="card-meta">
+              <text>{{item.address}}</text>
+              <text>{{item.createdAt}}</text>
+            </view>
+          </view>
+        </block>
+      </block>
+      <view class="empty" wx:else>暂无自定义标记</view>
+    </block>
+  </scroll-view>
+
+  <view class="custom-mask" wx:if="{{customVisible}}" bindtap="closeCustom">
+    <view class="custom-panel" catchtap="noop">
+      <text class="panel-title">自定义资料</text>
+      <view class="custom-avatar" bindtap="chooseAvatar">
+        <image src="{{customAvatar || profile.avatarUrl}}" mode="aspectFill"></image>
+        <text>点击更换头像</text>
+      </view>
+      <input class="panel-input" placeholder="请输入昵称" value="{{customNickName}}" bindinput="handleCustomNick"></input>
+      <button class="panel-btn" type="primary" bindtap="saveCustom">保存</button>
+      <button class="panel-btn ghost" bindtap="closeCustom">取消</button>
+    </view>
+  </view>
+</view>
+

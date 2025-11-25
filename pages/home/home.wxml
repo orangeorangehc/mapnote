@@ -1,0 +1,87 @@
+<view class="home-page">
+  <view class="map-container">
+    <map
+      id="main-map"
+      class="map-full"
+      longitude="{{longitude}}"
+      latitude="{{latitude}}"
+      scale="{{scale}}"
+      markers="{{markers}}"
+      circles="{{circles}}"
+      bindmarkertap="handleMarkerTap"
+      bindtap="handleMapTap"
+      bindregionchange="handleRegionChange"
+      show-location="true">
+      <cover-view class="center-pin">
+        <view class="pin-core"></view>
+        <view class="pin-shadow"></view>
+      </cover-view>
+      <cover-view class="map-tool-panel" wx:if="{{!showNearbyPanel}}">
+        <cover-view class="tool-btn primary" bindtap="resetView">
+          <cover-view class="tool-text">回到定位</cover-view>
+        </cover-view>
+        <cover-view class="tool-btn primary" bindtap="goMark">
+          <cover-view class="tool-text">标记</cover-view>
+        </cover-view>
+      </cover-view>
+    </map>
+  </view>
+
+  <view class="search-overlay" bindtap="goSearch">
+    <text class="placeholder">搜索附近景点、关键词</text>
+    <text class="icon">🔍</text>
+  </view>
+
+  <view class="floating-area">
+    <view class="info-card" wx:if="{{currentSpot}}">
+      <view class="info-header">
+        <text class="badge">{{currentSpot.tags[0] || '景点'}}</text>
+        <text class="name">{{currentSpot.name}}</text>
+        <text class="rating">⭐ {{currentSpot.rating}}</text>
+      </view>
+      <view class="info-body">
+        <text class="address">{{currentSpot.address}}</text>
+        <text class="review">{{currentSpot.review}}</text>
+      </view>
+      <view class="info-actions">
+        <button size="mini" bindtap="openSpotDetail">查看详情</button>
+        <button size="mini" bindtap="openKeywords">关键词</button>
+      </view>
+    </view>
+
+    <view class="keyword-cloud" wx:if="{{showKeywords}}">
+      <text class="cloud-title">景点关键词</text>
+      <view class="cloud-list">
+        <block wx:for="{{keywordCloud}}" wx:key="*this">
+          <view class="cloud-item">{{item}}</view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <view class="nearby-mask" wx:if="{{showNearbyPanel && nearbyCandidates.length}}" bindtap="closeNearbyPanel"></view>
+  <view class="nearby-card" wx:if="{{showNearbyPanel && nearbyCandidates.length}}">
+    <view class="nearby-header">
+      <text class="cloud-title">附近景点</text>
+      <view class="nearby-header-right">
+        <text class="nearby-count">共 {{nearbyCandidates.length}} 个</text>
+        <text class="nearby-close" bindtap="closeNearbyPanel">✕</text>
+      </view>
+    </view>
+    <scroll-view class="nearby-list" scroll-y="true" enable-back-to-top="true">
+      <block wx:for="{{nearbyCandidates}}" wx:key="id">
+        <view class="nearby-item" data-id="{{item.id}}" bindtap="goCandidateDetail">
+          <image class="nearby-thumb" src="{{item.snapshot}}" mode="aspectFill"></image>
+          <view class="nearby-meta">
+            <view class="nearby-info">
+              <text class="name">{{item.name}}</text>
+              <text class="distance">{{item.distanceText}}km</text>
+            </view>
+            <text class="address">{{item.address}}</text>
+          </view>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+</view>
+

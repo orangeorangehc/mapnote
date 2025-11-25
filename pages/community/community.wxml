@@ -1,0 +1,83 @@
+<scroll-view scroll-y class="community-scroll">
+  <view class="community-page">
+    <view class="highlight-card" bindtap="openHighlight">
+      <view class="highlight-left">
+        <text class="hash">{{highlight.hash}}</text>
+        <text class="title">{{highlight.title}}</text>
+        <text class="desc">{{highlight.desc}}</text>
+      </view>
+      <view class="highlight-badge">征集中</view>
+    </view>
+
+    <view class="rank-card">
+      <view class="rank-header">
+        <text>旅人排行榜</text>
+        <text class="rank-sub">活跃度实时刷新</text>
+      </view>
+      <view class="rank-list">
+        <block wx:for="{{rankings}}" wx:key="id">
+          <view class="rank-item" data-id="{{item.id}}" bindtap="openRank">
+            <view class="rank-left">
+              <text class="medal medal-{{index}}">{{index + 1}}</text>
+              <image class="rank-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+              <view class="rank-meta">
+                <text class="rank-name">{{item.name}}</text>
+                <text class="rank-desc">{{item.city}} · {{item.distance}}km</text>
+              </view>
+            </view>
+            <text class="rank-score">{{item.score}} pts</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="discussion-card">
+      <view class="discussion-header">
+        <text>讨论区</text>
+        <text class="discussion-sub">加入主题互相安利</text>
+      </view>
+      <view class="topic-list">
+        <block wx:for="{{topics}}" wx:key="id">
+          <view class="topic-chip" data-id="{{item.id}}" bindtap="openTopic">
+            <text class="topic-title">#{{item.title}}</text>
+            <text class="topic-desc">{{item.desc}}</text>
+            <text class="topic-meta">{{item.joined}}人参与</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="post-list">
+      <block wx:for="{{posts}}" wx:key="id">
+        <view class="post-card" bindtap="openPost" data-id="{{item.id}}">
+          <view class="post-header">
+            <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+            <view class="meta">
+              <text class="author">{{item.author}}</text>
+              <text class="time">{{item.time}}</text>
+            </view>
+            <text class="spot">{{item.spot}}</text>
+          </view>
+          <text class="mood">{{item.mood}}</text>
+          <scroll-view class="image-strip" scroll-x="true">
+            <image
+              wx:for="{{item.images}}"
+              wx:key="*this"
+              class="post-image"
+              src="{{item}}"
+              mode="aspectFill"
+            ></image>
+          </scroll-view>
+          <view class="post-tags">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">#{{item}}</text>
+          </view>
+          <view class="post-actions">
+            <view class="action" data-id="{{item.id}}" bindtap="likePost">👍 {{item.likes}}</view>
+            <view class="action">💬 {{item.comments}}</view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+</scroll-view>
+
