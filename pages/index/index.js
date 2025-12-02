@@ -1,4 +1,10 @@
-// index.js
+/**
+ * pages/index/index.js - 示例页面（未使用）
+ * 
+ * 功能说明：
+ * 这是微信小程序默认生成的示例页面，实际应用中未使用
+ * 可以保留作为参考或删除
+ */
 const defaultAvatarUrl = 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'
 
 Page({

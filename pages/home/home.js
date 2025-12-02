@@ -1,4 +1,19 @@
+/**
+ * pages/home/home.js - 首页（地图页面）
+ * 
+ * 功能说明：
+ * 1. 显示地图和景点标记
+ * 2. 获取用户当前位置并显示附近景点
+ * 3. 点击标记查看景点详情
+ * 4. 支持搜索、标记、话题跳转等功能
+ * 5. 计算并显示景点评分
+ */
 const app = getApp()
+const dbUtils = require('../../utils/db')
+
+// 地图标记图标路径
+const MARKER_ICON = '/assets/marker-spot.svg'    // 景点标记图标
+const FOCUS_ICON = '/assets/marker-focus.svg'    // 当前位置聚焦图标
 
 Page({
   data: {
@@ -22,6 +37,9 @@ Page({
     this.mapCtx = wx.createMapContext('main-map', this)
     this.baseMarkers = []
     this.selectionMarker = null
+    this.markerSpotMap = {}
+    this.justTappedMarker = false
+    this.markerTapTimer = null
     this.bootstrapData()
     this.fetchLocation()
   },
@@ -32,14 +50,39 @@ Page({
     this.bootstrapData()
   },
   bootstrapData() {
+    // 优先使用本地存储，确保功能可用
     const spots = app.getScenicSpots()
-    const markers = spots.map((spot, index) => ({
-      id: spot.id,
+    this.renderMarkers(spots)
+    
+    // 尝试从云数据库同步（可选，不影响功能）
+    if (dbUtils.isCloudAvailable()) {
+      dbUtils.spots.getAll().then(cloudSpots => {
+        if (cloudSpots && cloudSpots.length > 0) {
+          app.updateScenicSpots(cloudSpots)
+          this.renderMarkers(cloudSpots)
+        }
+      }).catch(err => {
+        console.error('云数据库同步失败:', err)
+      })
+    }
+  },
+  renderMarkers(spots) {
+    this.markerSpotMap = {}
+    const markers = spots.map((spot, index) => {
+      const markerId = index + 1
+      this.markerSpotMap[markerId] = spot
+      return {
+        id: markerId,
       latitude: spot.lat,
       longitude: spot.lng,
       title: spot.name,
-      width: 32,
-      height: 32,
+      width: 40,
+      height: 56,
+      iconPath: MARKER_ICON,
+      anchor: {
+        x: 0.5,
+        y: 1
+      },
       callout: {
         content: `${index + 1}. ${spot.name}`,
         color: '#1f66ff',
@@ -49,7 +92,8 @@ Page({
         display: 'BYCLICK',
         bgColor: '#ffffff'
       }
-    }))
+      }
+    })
     this.baseMarkers = markers
     this.refreshMarkers()
   },
@@ -112,8 +156,13 @@ Page({
       id: 'selection-marker',
       latitude: lat,
       longitude: lng,
-      width: 28,
-      height: 28,
+      width: 42,
+      height: 60,
+      iconPath: FOCUS_ICON,
+      anchor: {
+        x: 0.5,
+        y: 1
+      },
       callout: {
         content: '点击查看附近景点',
         color: '#1f66ff',
@@ -141,7 +190,12 @@ Page({
       showNearbyPanel: false
     })
   },
-  handleMarkerTap(e) {
+  async handleMarkerTap(e) {
+    this.justTappedMarker = true
+    if (this.markerTapTimer) clearTimeout(this.markerTapTimer)
+    this.markerTapTimer = setTimeout(() => {
+      this.justTappedMarker = false
+    }, 300)
     const markerId = e.detail.markerId
     if (markerId === 'selection-marker') {
       if (!this.data.nearbyCandidates.length) {
@@ -151,25 +205,32 @@ Page({
       }
       return
     }
-    const spots = app.getScenicSpots()
-    const spot = spots.find(item => item.id === markerId)
+    const spot =
+      this.markerSpotMap[markerId] ||
+      this.markerSpotMap[String(markerId)] ||
+      this.markerSpotMap[Number(markerId)]
     if (!spot) return
+    
+    // 加载评论并计算评分
+    const spotWithRating = await this.loadSpotRating(spot)
+    
     if (this.data.currentSpot && this.data.currentSpot.id === markerId) {
       this.setData({
         showKeywords: !this.data.showKeywords,
-        keywordCloud: spot.keywords || []
+        keywordCloud: spotWithRating.keywords || []
       })
     } else {
       this.setData({
-        currentSpot: spot,
+        currentSpot: spotWithRating,
         showKeywords: false,
-        keywordCloud: spot.keywords || []
+        keywordCloud: spotWithRating.keywords || []
       })
     }
     this.setData({ showNearbyPanel: false })
-    this.updateSelectionMarker(spot.lat, spot.lng)
+    this.updateSelectionMarker(spotWithRating.lat, spotWithRating.lng)
   },
   handleMapTap(e) {
+    if (this.justTappedMarker) return
     const { latitude, longitude } = e.detail || {}
     this.setData({ currentSpot: null, showKeywords: false })
     if (typeof latitude === 'number' && typeof longitude === 'number') {
@@ -192,6 +253,18 @@ Page({
   },
   openKeywords() {
     this.setData({ showKeywords: !this.data.showKeywords })
+  },
+  // 跳转到地点对应的话题页
+  goToTopic() {
+    if (!this.data.currentSpot) return
+    
+    const spotName = this.data.currentSpot.name || '未知地点'
+    const topicTitle = `#${spotName}`
+    const topicDesc = `分享关于${spotName}的精彩内容`
+    const topicHash = `#${spotName}`
+    
+    const query = `?title=${encodeURIComponent(topicTitle)}&desc=${encodeURIComponent(topicDesc)}&hash=${encodeURIComponent(topicHash)}`
+    wx.navigateTo({ url: `/pages/community/topic/topic${query}` })
   },
   goSearch() {
     wx.navigateTo({ url: '/pages/search/search' })
@@ -217,7 +290,7 @@ Page({
       this.showNearbySpots(this.data.userLatitude, this.data.userLongitude)
     }
   },
-  showNearbySpots(lat, lng) {
+  async showNearbySpots(lat, lng) {
     const spots = app.getScenicSpots()
     const nearby = spots
       .map(spot => ({
@@ -227,12 +300,20 @@ Page({
       .filter(item => item.distance <= 5000)
       .sort((a, b) => a.distance - b.distance)
       .slice(0, 5)
-      .map(item => ({
-        ...item,
-        distance: item.distance,
-        distanceText: (item.distance / 1000).toFixed(2)
-      }))
-    this.setData({ nearbyCandidates: nearby })
+    
+    // 为每个附近景点加载评分
+    const nearbyWithRatings = await Promise.all(
+      nearby.map(async item => {
+        const spotWithRating = await this.loadSpotRating(item)
+        return {
+          ...spotWithRating,
+          distance: item.distance,
+          distanceText: (item.distance / 1000).toFixed(2)
+        }
+      })
+    )
+    
+    this.setData({ nearbyCandidates: nearbyWithRatings })
   },
   calcDistance(lat1, lon1, lat2, lon2) {
     const toRad = deg => (deg * Math.PI) / 180
@@ -253,6 +334,49 @@ Page({
   },
   closeNearbyPanel() {
     this.setData({ showNearbyPanel: false })
+  },
+  // 加载景点评论并计算评分
+  async loadSpotRating(spot) {
+    try {
+      // 从云数据库加载评论
+      const comments = await dbUtils.comments.getBySpotId(spot.id)
+      const allComments = comments.length > 0 ? comments : (spot.comments || [])
+      
+      // 计算平均评分
+      const averageRating = this.calculateAverageRating(allComments)
+      
+      return {
+        ...spot,
+        rating: averageRating
+      }
+    } catch (err) {
+      console.error('加载评分失败:', err)
+      // 降级：使用本地评论计算评分
+      const allComments = spot.comments || []
+      const averageRating = this.calculateAverageRating(allComments)
+      return {
+        ...spot,
+        rating: averageRating
+      }
+    }
+  },
+  // 计算平均评分
+  calculateAverageRating(comments) {
+    if (!comments || comments.length === 0) return 0
+    const ratings = comments
+      .map(comment => {
+        let rating = comment.rating
+        if (typeof rating === 'string') {
+          rating = parseFloat(rating)
+        }
+        return Number(rating) || 0
+      })
+      .filter(rating => rating > 0)
+    if (ratings.length === 0) return 0
+    const sum = ratings.reduce((acc, rating) => acc + rating, 0)
+    const average = sum / ratings.length
+    // 保留一位小数
+    return Math.round(average * 10) / 10
   }
 })
 

@@ -11,17 +11,21 @@
       bindmarkertap="handleMarkerTap"
       bindtap="handleMapTap"
       bindregionchange="handleRegionChange"
-      show-location="true">
-      <cover-view class="center-pin">
-        <view class="pin-core"></view>
-        <view class="pin-shadow"></view>
-      </cover-view>
+      show-location="false">
       <cover-view class="map-tool-panel" wx:if="{{!showNearbyPanel}}">
-        <cover-view class="tool-btn primary" bindtap="resetView">
-          <cover-view class="tool-text">回到定位</cover-view>
+        <cover-view class="tool-btn" bindtap="resetView">
+          <cover-view class="icon-circle locate-icon">
+            <cover-view class="locate-cross"></cover-view>
+            <cover-view class="locate-dot"></cover-view>
+          </cover-view>
+          <cover-view class="tool-label">回到定位</cover-view>
         </cover-view>
-        <cover-view class="tool-btn primary" bindtap="goMark">
-          <cover-view class="tool-text">标记</cover-view>
+        <cover-view class="tool-btn" bindtap="goMark">
+          <cover-view class="icon-circle mark-icon">
+            <cover-view class="mark-pen"></cover-view>
+            <cover-view class="mark-tip"></cover-view>
+          </cover-view>
+          <cover-view class="tool-label">标记</cover-view>
         </cover-view>
       </cover-view>
     </map>
@@ -41,11 +45,10 @@
       </view>
       <view class="info-body">
         <text class="address">{{currentSpot.address}}</text>
-        <text class="review">{{currentSpot.review}}</text>
       </view>
       <view class="info-actions">
         <button size="mini" bindtap="openSpotDetail">查看详情</button>
-        <button size="mini" bindtap="openKeywords">关键词</button>
+        <button size="mini" bindtap="goToTopic">旅人圈</button>
       </view>
     </view>
 
@@ -78,6 +81,9 @@
               <text class="distance">{{item.distanceText}}km</text>
             </view>
             <text class="address">{{item.address}}</text>
+            <view class="nearby-tags">
+              <text class="tag" wx:for="{{item.keywords}}" wx:key="*this">{{item}}</text>
+            </view>
           </view>
         </view>
       </block>

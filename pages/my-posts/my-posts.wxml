@@ -1,0 +1,49 @@
+<scroll-view scroll-y class="my-posts-scroll" bindscrolltolower="onReachBottom" lower-threshold="100">
+  <view class="my-posts-page">
+    <!-- 加载状态 -->
+    <view wx:if="{{loading}}" class="loading-container">
+      <text>加载中...</text>
+    </view>
+    
+    <!-- 帖子列表 -->
+    <view wx:else class="post-list">
+      <block wx:for="{{posts}}" wx:key="id">
+        <view class="post-card" bindtap="openPost" data-id="{{item.id}}">
+          <view class="post-header">
+          <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+            <view class="meta">
+            <text class="author">{{item.author}}</text>
+              <text class="time">{{item.time}}</text>
+            </view>
+            <view class="post-stats-wrapper">
+              <view class="post-stats">
+                <text class="stat-item">👍 {{item.likes || 0}}</text>
+                <text class="stat-item">💬 {{item.comments || item.commentsCount || 0}}</text>
+              </view>
+              <view class="post-delete" wx:if="{{item.isMine && !isOtherUser}}" data-id="{{item.id}}" catchtap="deletePost">
+                <text class="delete-text">删除</text>
+              </view>
+            </view>
+          </view>
+          <text class="mood">{{item.content || item.mood}}</text>
+          <image 
+            wx:if="{{item.images && item.images.length > 0}}" 
+            class="post-image" 
+            src="{{item.images[0]}}" 
+            mode="aspectFill"
+          ></image>
+          <view class="post-tags">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">#{{item}}</text>
+          </view>
+        </view>
+      </block>
+      
+      <!-- 空状态 -->
+      <view wx:if="{{!loading && posts.length === 0}}" class="empty-container">
+        <text wx:if="{{isOtherUser}}">TA还没有发布过帖子</text>
+        <text wx:else>还没有发布过帖子，快去分享你的旅行吧~</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+

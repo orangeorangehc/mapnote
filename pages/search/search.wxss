@@ -1,16 +1,47 @@
 .search-page {
   padding: 24rpx;
-  background: #f7f8fa;
+  background: linear-gradient(180deg, #e8eaf6 0%, #f3e5f5 25%, #e1f5fe 50%, #e0f2f1 75%, #f1f8e9 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
   min-height: 100vh;
   box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.search-page::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 60rpx 60rpx;
+  animation: float 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(50rpx, 50rpx) rotate(360deg); }
 }
 
 .search-input {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20rpx);
   border-radius: 999rpx;
   padding: 16rpx 24rpx;
-  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.08), 0 0 0 1rpx rgba(255, 255, 255, 0.5);
   margin-bottom: 24rpx;
+  position: relative;
+  z-index: 1;
 }
 
 .search-input input {
@@ -22,11 +53,14 @@
 }
 
 .result-item {
-  background: #fff;
-  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20rpx);
+  border-radius: 32rpx;
   padding: 24rpx;
   margin-bottom: 20rpx;
-  box-shadow: 0 8rpx 26rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8rpx 26rpx rgba(0, 0, 0, 0.08), 0 0 0 1rpx rgba(255, 255, 255, 0.5);
+  position: relative;
+  z-index: 1;
 }
 
 .name {

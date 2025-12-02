@@ -31,13 +31,15 @@
     </view>
     <view class="form">
       <view class="field">
-        <view class="label">景点图片</view>
+        <view class="label">景点图片（最多3张）</view>
         <view class="snapshot-uploader">
-          <view class="thumb" wx:if="{{form.snapshot}}">
-            <image src="{{form.snapshot}}" mode="aspectFill"></image>
-            <text class="close" bindtap="removeSnapshot">×</text>
-          </view>
-          <view class="upload-btn" wx:else bindtap="chooseSnapshot">
+          <block wx:for="{{form.snapshots}}" wx:key="index" wx:for-item="item" wx:for-index="idx">
+            <view class="thumb">
+              <image src="{{item}}" mode="aspectFill"></image>
+              <text class="close" data-index="{{idx}}" bindtap="removeSnapshot">×</text>
+            </view>
+          </block>
+          <view class="upload-btn" wx:if="{{form.snapshots.length < 3}}" bindtap="chooseSnapshot">
             <text class="plus">＋</text>
             <text class="upload-text">上传图片</text>
           </view>

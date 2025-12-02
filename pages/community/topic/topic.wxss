@@ -1,0 +1,230 @@
+.topic-scroll {
+  height: 100vh;
+  box-sizing: border-box;
+  padding-bottom: calc(140rpx + env(safe-area-inset-bottom));
+}
+
+.topic-page {
+  padding: 24rpx;
+  padding-bottom: calc(24rpx + 140rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #e8eaf6 0%, #f3e5f5 25%, #e1f5fe 50%, #e0f2f1 75%, #f1f8e9 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  min-height: 100vh;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.topic-page::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 60rpx 60rpx;
+  animation: float 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(50rpx, 50rpx) rotate(360deg); }
+}
+
+.topic-hero {
+  background: linear-gradient(135deg, #ce93d8 0%, #f48fb1 100%);
+  border-radius: 32rpx;
+  padding: 32rpx;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 16rpx 40rpx rgba(206, 147, 216, 0.35);
+  position: relative;
+  z-index: 1;
+}
+
+.topic-hash {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.topic-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  margin: 12rpx 0;
+}
+
+.topic-desc {
+  font-size: 26rpx;
+  opacity: 0.95;
+}
+
+.hero-badge {
+  padding: 12rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.3);
+  border: 2rpx solid rgba(255, 255, 255, 0.4);
+}
+
+.topic-feed {
+  margin-top: 24rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.topic-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20rpx);
+  border-radius: 24rpx;
+  padding: 20rpx;
+  flex: 0 0 48%;
+  max-width: 48%;
+  box-sizing: border-box;
+  box-shadow: 0 8rpx 26rpx rgba(0, 0, 0, 0.08), 0 0 0 1rpx rgba(255, 255, 255, 0.5);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.topic-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+  position: relative;
+}
+
+.avatar-wrapper {
+  width: 56rpx;
+  height: 56rpx;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+
+.topic-header .avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  display: block;
+}
+
+.topic-header .meta {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 10;
+}
+
+.author {
+  font-weight: 600;
+  font-size: 26rpx;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  position: relative;
+  z-index: 10;
+}
+
+.time {
+  font-size: 22rpx;
+  color: #a0a8b3;
+}
+
+.post-stats-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4rpx;
+  flex-shrink: 0;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.post-stats {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.stat-item {
+  font-size: 20rpx;
+  color: #4e5969;
+  white-space: nowrap;
+}
+
+.content {
+  margin-top: 8rpx;
+  margin-bottom: 12rpx;
+  font-size: 24rpx;
+  color: #1a1f36;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.topic-image {
+  width: 100%;
+  height: 240rpx;
+  border-radius: 16rpx;
+  margin-top: auto;
+  object-fit: cover;
+}
+
+.post-delete {
+  text-align: right;
+}
+
+.delete-text {
+  color: #ff4757;
+  font-size: 20rpx;
+  display: inline-block;
+}
+
+.post-delete:active .delete-text {
+  opacity: 0.7;
+}
+
+/* 悬浮的+号按钮 */
+.floating-add-btn {
+  position: fixed;
+  bottom: 240rpx;
+  right: 40rpx;
+  width: 140rpx;
+  height: 140rpx;
+  background: linear-gradient(135deg, #9fa8da 0%, #ce93d8 50%, #90caf9 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(159, 168, 218, 0.4);
+  z-index: 999;
+}
+
+.add-icon {
+  font-size: 100rpx;
+  font-weight: 400;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15), 0 0 0 1rpx rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+

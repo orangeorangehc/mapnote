@@ -1,15 +1,43 @@
-<view class="detail-page" wx:if="{{spot}}">
-  <view wx:if="{{spot.snapshot}}" class="snapshot-box" bindtap="previewSnapshot">
-    <image class="snapshot" src="{{spot.snapshot}}" mode="aspectFill"></image>
+<view class="detail-page">
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <text>加载中...</text>
+  </view>
+  
+  <!-- 错误状态 -->
+  <view wx:elif="{{error}}" class="error-container">
+    <text class="error-text">{{error}}</text>
+    <button bindtap="loadSpot" size="mini">重试</button>
+  </view>
+  
+  <!-- 正常内容 -->
+  <block wx:elif="{{spot}}">
+  <view wx:if="{{swiperImages.length > 0}}" class="snapshot-box" bindtap="previewSnapshot">
+    <swiper 
+      class="snapshot-swiper"
+      indicator-dots="{{swiperImages.length > 1}}"
+      indicator-color="rgba(255, 255, 255, 0.5)"
+      indicator-active-color="#fff"
+      autoplay="{{swiperImages.length > 1}}"
+      interval="3000"
+      circular="{{swiperImages.length > 1}}"
+      current="{{currentImageIndex}}"
+      bindchange="onSwiperChange"
+    >
+      <swiper-item wx:for="{{swiperImages}}" wx:key="*this">
+        <image class="snapshot" src="{{item}}" mode="aspectFill"></image>
+      </swiper-item>
+    </swiper>
     <view class="snapshot-mask">
       <text>景点快照 · 点击查看大图</text>
+      <text class="image-count" wx:if="{{swiperImages.length > 1}}">{{currentImageIndex + 1}}/{{swiperImages.length}}</text>
     </view>
   </view>
   <view wx:else class="snapshot-placeholder">
     <text>暂无图片</text>
   </view>
 
-  <view class="base-info {{spot.snapshot ? 'with-cover' : 'no-cover'}}">
+  <view class="base-info {{swiperImages.length > 0 ? 'with-cover' : 'no-cover'}}">
     <view class="title-row">
       <text class="name">{{spot.name || '未命名景点'}}</text>
       <text class="rating" wx:if="{{spot.rating > 0}}">⭐ {{spot.rating}}</text>
@@ -23,13 +51,13 @@
   </view>
 
   <view class="review-card" wx:if="{{spot.review}}">
-    <text class="section-title">近期评价</text>
+    <text class="section-title">景点简介</text>
     <text class="review-text">{{spot.review}}</text>
   </view>
 
   <view class="comment-section">
     <view class="section-header">
-      <text class="section-title">评论区</text>
+      <text class="section-title">精彩评论</text>
       <text class="section-sub">共 {{spot.comments.length || 0}} 条</text>
     </view>
     <block wx:if="{{spot.comments.length}}">
@@ -39,9 +67,13 @@
             <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
             <view class="meta">
               <text class="user">{{item.user}}</text>
-              <text class="tag {{item.recommend ? 'recommend' : 'not'}}">{{item.recommend ? '推荐' : '不推荐'}}</text>
+              <view class="comment-rating" wx:if="{{item.rating > 0}}">
+                <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" wx:for-item="starNum" 
+                  class="star {{starNum <= item.rating ? 'active' : ''}}">★</text>
+              </view>
             </view>
             <view class="action-bar">
+              <text class="delete-btn" wx:if="{{item.isMyComment}}" data-id="{{item.id || item._id}}" data-spot-id="{{spot.id}}" bindtap="deleteComment">删除</text>
               <text class="reply-btn" data-id="{{item.id}}" bindtap="openReply">回复</text>
               <text class="like" data-id="{{item.id}}" bindtap="likeComment">👍 {{item.likes || 0}}</text>
             </view>
@@ -68,7 +100,7 @@
       {{isFavorite ? '已收藏' : '收藏'}}
     </button>
     <button type="primary" bindtap="goComment">评论</button>
-    <button class="danger" wx:if="{{canDelete}}" bindtap="deleteSpot">删除</button>
+    <button class="danger" wx:if="{{canDelete}}" bindtap="goEdit">修改</button>
   </view>
 
   <view class="reply-mask" wx:if="{{replyVisible}}" bindtap="closeReply">
@@ -80,6 +112,17 @@
         <button size="mini" type="primary" bindtap="submitReply">发送</button>
       </view>
     </view>
+  </view>
+  </block>
+  
+  <!-- 空状态 -->
+  <view wx:else class="empty-container">
+    <text>暂无数据</text>
+  </view>
+  
+  <!-- 悬浮的+号按钮 -->
+  <view wx:if="{{spot}}" class="floating-add-btn" bindtap="goToPublish">
+    <view class="add-icon">+</view>
   </view>
 </view>
 

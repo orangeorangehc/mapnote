@@ -1,0 +1,46 @@
+<view class="edit-page">
+  <view class="form-container">
+    <view class="form-header">
+      <view class="form-title">修改景点信息</view>
+      <view class="form-desc">您可以修改以下信息</view>
+    </view>
+    <view class="form">
+      <view class="field">
+        <view class="label">景点图片（最多3张）</view>
+        <view class="snapshot-uploader">
+          <block wx:for="{{form.snapshots}}" wx:key="index" wx:for-item="item" wx:for-index="idx">
+            <view class="thumb">
+              <image src="{{item}}" mode="aspectFill"></image>
+              <text class="close" data-index="{{idx}}" bindtap="removeSnapshot">×</text>
+            </view>
+          </block>
+          <view class="upload-btn" wx:if="{{form.snapshots.length < 3}}" bindtap="chooseSnapshot">
+            <text class="plus">＋</text>
+            <text class="upload-text">上传图片</text>
+          </view>
+        </view>
+        <view class="tips">建议上传实景照片，尺寸不超过5MB</view>
+      </view>
+      <view class="field">
+        <view class="label">景点名称 <text class="required">*</text></view>
+        <input class="input" placeholder="请输入景点名称" data-field="name" bindinput="handleInput" value="{{form.name}}" />
+      </view>
+      <view class="field">
+        <view class="label">位置描述 <text class="required">*</text></view>
+        <input class="input" placeholder="例如：XX路XX号" data-field="address" bindinput="handleInput" value="{{form.address}}" />
+      </view>
+      <view class="field">
+        <view class="label">景点简介 / 特殊评论 <text class="required">*</text></view>
+        <textarea class="textarea" placeholder="描述亮点、体验、推荐理由等..." data-field="desc" bindinput="handleInput" value="{{form.desc}}" maxlength="500" />
+        <view class="char-count">{{form.desc.length}}/500</view>
+      </view>
+      <view class="field">
+        <view class="label">关键词（可用逗号或空格分隔）</view>
+        <input class="input" placeholder="如：日落 网红 露营 拍照" data-field="keywords" bindinput="handleInput" value="{{form.keywords}}" />
+      </view>
+      <button class="submit-btn" type="primary" bindtap="submitEdit">保存修改</button>
+      <button class="delete-btn" bindtap="deleteSpot">删除景点</button>
+    </view>
+  </view>
+</view>
+

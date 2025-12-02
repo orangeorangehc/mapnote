@@ -1,4 +1,14 @@
-// utils/data.js
+/**
+ * utils/data.js - 默认数据文件
+ * 
+ * 存储应用的默认数据，包括默认景点列表和默认用户资料
+ * 当本地存储和云数据库都没有数据时，使用这些默认数据
+ */
+
+/**
+ * 默认景点列表
+ * 包含景点的基本信息：名称、地址、坐标、图片、评分、评论等
+ */
 const defaultSpots = [
   {
     id: 'spot-1',
@@ -57,6 +67,10 @@ const defaultSpots = [
   }
 ]
 
+/**
+ * 默认用户资料
+ * 未登录用户使用的默认头像和昵称
+ */
 const defaultUserProfile = {
   avatarUrl: 'https://picsum.photos/seed/default-avatar/120/120',
   nickName: '未登录游客'

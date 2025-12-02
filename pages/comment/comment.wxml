@@ -4,10 +4,16 @@
     <textarea placeholder="分享体验、路线、避坑提示..." value="{{content}}" bindinput="handleInput"></textarea>
   </view>
   <view class="field">
-    <text class="label">推荐度</text>
-    <view class="options">
-      <view class="option {{recommend ? 'active' : ''}}" data-value="true" bindtap="toggleRecommend">推荐</view>
-      <view class="option {{!recommend ? 'active' : ''}}" data-value="false" bindtap="toggleRecommend">不推荐</view>
+    <text class="label">评分</text>
+    <view class="star-rating">
+      <view 
+        wx:for="{{[1,2,3,4,5]}}" 
+        wx:key="*this" 
+        wx:for-index="starIndex"
+        class="star {{stars[starIndex] ? 'active' : ''}}"
+        data-rating="{{starIndex + 1}}"
+        bindtap="setRating"
+      >★</view>
     </view>
   </view>
   <view class="field">

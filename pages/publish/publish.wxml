@@ -1,0 +1,56 @@
+<view class="publish-page">
+  <view class="field">
+    <text class="label">写下你的感受</text>
+    <textarea placeholder="分享心情、想法、体验..." value="{{content}}" bindinput="handleInput" maxlength="500"></textarea>
+    <!-- 标签输入区域 -->
+    <view class="tags-input-area">
+      <block wx:for="{{tagInputs}}" wx:key="index">
+        <view class="tag-input-box" wx:if="{{item.isActive}}">
+          <input 
+            class="tag-input-field" 
+            value="{{item.value}}" 
+            placeholder=""
+            data-index="{{index}}"
+            bindinput="handleTagInput"
+            bindfocus="onTagFocus"
+            bindblur="onTagBlur"
+            bindconfirm="confirmTag"
+            focus="{{item.focus}}"
+          ></input>
+          <view class="tag-suggestions" wx:if="{{item.showSuggestions && item.suggestions.length > 0}}">
+            <view 
+              class="tag-suggestion-item" 
+              wx:for="{{item.suggestions}}" 
+              wx:key="*this"
+              data-index="{{index}}"
+              data-tag="{{item}}"
+              bindtap="selectSuggestion"
+            >#{{item}}</view>
+          </view>
+        </view>
+        <view class="tag-placeholder" wx:else bindtap="activateTag" data-index="{{index}}">
+          <text class="tag-placeholder-text">#话题</text>
+        </view>
+      </block>
+      <!-- 已添加的标签显示 -->
+      <view class="tag-display" wx:for="{{tags}}" wx:key="index">
+        <text class="tag-text">#{{item}}</text>
+        <text class="tag-remove" data-index="{{index}}" bindtap="removeTag">×</text>
+      </view>
+    </view>
+  </view>
+  <view class="field">
+    <text class="label">上传图片（最多3张）</text>
+    <view class="images">
+      <block wx:for="{{images}}" wx:key="*this">
+        <view class="img-wrapper">
+          <image src="{{item}}" mode="aspectFill"></image>
+          <text class="close" data-index="{{index}}" bindtap="removeImage">×</text>
+        </view>
+      </block>
+      <view class="uploader" wx:if="{{images.length < 3}}" bindtap="chooseImage">+</view>
+    </view>
+  </view>
+  <button class="submit" type="primary" bindtap="submit">发布</button>
+</view>
+

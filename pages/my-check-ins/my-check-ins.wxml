@@ -1,0 +1,21 @@
+<view class="fav-page">
+  <block wx:if="{{checkIns.length}}">
+    <block wx:for="{{checkIns}}" wx:key="id">
+      <view class="spot-card">
+        <image class="snapshot" src="{{item.snapshot}}" mode="aspectFill"></image>
+        <view class="content" data-id="{{item.id}}" bindtap="openDetail">
+          <view class="title">{{item.name}}</view>
+          <view class="address">{{item.address}}</view>
+          <view class="tags">
+            <text wx:for="{{item.keywords}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+        <button class="remove" size="mini" data-id="{{item.id}}" bindtap="removeCheckIn">取消</button>
+      </view>
+    </block>
+  </block>
+  <view class="empty" wx:else>
+    <text>暂无打卡记录，去首页探索吧～</text>
+  </view>
+</view>
+

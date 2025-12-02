@@ -1,9 +1,7 @@
 <view class="login-page">
   <view class="hero">
-    <view class="avatar-card" bindtap="handleAvatarTap">
-      <image class="avatar" src="{{avatarUrl}}" mode="aspectFill"></image>
-      <view class="nickname">{{nickName}}</view>
-      <text class="caption">点击头像与名称，可授权或自定义</text>
+    <view class="logo-container">
+      <text class="logo-text">MAPNOTE</text>
     </view>
   </view>
 

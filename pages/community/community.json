@@ -1,6 +1,6 @@
 {
   "navigationBarTitleText": "旅人社区",
-  "enablePullDownRefresh": false,
+  "enablePullDownRefresh": true,
   "usingComponents": {}
 }
 

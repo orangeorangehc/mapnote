@@ -8,7 +8,7 @@
     <view class="field code-field">
       <view class="code-input">
         <text class="label">验证码</text>
-        <input placeholder="输入4位验证码" maxlength="4" data-field="code" bindinput="handleInput" value="{{code}}"></input>
+        <input placeholder="输入6位验证码" maxlength="6" data-field="code" bindinput="handleInput" value="{{code}}"></input>
       </view>
       <button class="code-btn" size="mini" bindtap="handleSendCode" disabled="{{countdown>0}}">
         {{countdown>0 ? countdown + 's' : '获取验证码'}}

@@ -1,16 +1,47 @@
 .comment-page {
   padding: 24rpx;
-  background: #f7f8fa;
+  background: linear-gradient(180deg, #e8eaf6 0%, #f3e5f5 25%, #e1f5fe 50%, #e0f2f1 75%, #f1f8e9 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
   min-height: 100vh;
   box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.comment-page::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 60rpx 60rpx;
+  animation: float 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(50rpx, 50rpx) rotate(360deg); }
 }
 
 .field {
-  background: #fff;
-  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20rpx);
+  border-radius: 32rpx;
   padding: 24rpx;
   margin-bottom: 24rpx;
-  box-shadow: 0 12rpx 30rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 0 12rpx 30rpx rgba(0, 0, 0, 0.08), 0 0 0 1rpx rgba(255, 255, 255, 0.5);
+  position: relative;
+  z-index: 1;
 }
 
 .label {
@@ -30,24 +61,31 @@ textarea {
   box-sizing: border-box;
 }
 
-.options {
+.star-rating {
   display: flex;
-  gap: 16rpx;
+  gap: 20rpx;
+  align-items: center;
 }
 
-.option {
-  flex: 1;
-  text-align: center;
-  border: 2rpx solid #e5e6eb;
-  border-radius: 16rpx;
-  padding: 18rpx 0;
-  color: #7a808c;
+.star-rating {
+  display: flex;
+  gap: 20rpx;
+  align-items: center;
 }
 
-.option.active {
-  border-color: #1f66ff;
-  background: rgba(31, 102, 255, 0.08);
-  color: #1f66ff;
+.star-rating .star {
+  font-size: 100rpx;
+  color: #d9d9d9;
+  line-height: 1;
+  display: inline-block;
+  cursor: pointer;
+  transition: color 0.2s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.star-rating .star.active {
+  color: #f5a524;
 }
 
 .images {
@@ -91,7 +129,10 @@ textarea {
 }
 
 .submit {
-  background: linear-gradient(135deg, #1f66ff, #3f8dff);
+  background: linear-gradient(135deg, #9fa8da 0%, #ce93d8 100%);
   border: none;
+  border-radius: 24rpx;
+  box-shadow: 0 12rpx 32rpx rgba(159, 168, 218, 0.3);
 }
+
 

@@ -1,0 +1,125 @@
+<view class="post-detail-container">
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <text>加载中...</text>
+  </view>
+  
+  <!-- 错误状态 -->
+  <view wx:elif="{{error}}" class="error-container">
+    <text class="error-text">{{error}}</text>
+    <button bindtap="loadPost" size="mini">重试</button>
+  </view>
+  
+  <!-- 正常内容 -->
+  <scroll-view wx:elif="{{post}}" scroll-y class="post-detail-scroll" scroll-into-view="{{scrollIntoView}}">
+    <view class="post-detail-page">
+      <!-- 帖子内容 -->
+      <view class="post-content">
+        <view class="post-header">
+          <image class="avatar" src="{{post.avatar}}" mode="aspectFill"></image>
+          <view class="meta">
+            <text class="author">{{post.author}}</text>
+            <text class="time">{{post.time}}</text>
+          </view>
+        </view>
+        
+        <text class="content">{{post.content}}</text>
+        
+        <view class="post-tags" wx:if="{{post.tags && post.tags.length > 0}}">
+          <text 
+            wx:for="{{post.tags}}" 
+            wx:key="*this" 
+            class="tag" 
+            data-tag="{{item}}"
+            bindtap="openTopic"
+          >#{{item}}</text>
+        </view>
+        
+        <view class="post-images" wx:if="{{post.images && post.images.length > 0}}">
+          <image 
+            wx:for="{{post.images}}" 
+            wx:key="index" 
+            wx:for-index="imgIndex"
+            class="post-image" 
+            src="{{item}}" 
+            mode="widthFix"
+            lazy-load="{{true}}"
+            data-index="{{imgIndex}}"
+            bindtap="previewImage"
+            binderror="onImageError"
+          ></image>
+        </view>
+        
+        <view class="post-actions">
+          <view class="action {{post.isLiked ? 'liked' : ''}}" data-id="{{post.id}}" bindtap="toggleLike">
+            <text class="action-icon">👍</text>
+            <text class="action-count">{{post.likes}}</text>
+          </view>
+          <view class="action" bindtap="focusComment">
+            <text class="action-icon">💬</text>
+            <text class="action-count">{{post.commentsCount || 0}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 评论区域 -->
+      <view class="comments-section" id="comments-section">
+        <view class="comments-header">
+          <text class="comments-title">评论 ({{comments.length}})</text>
+        </view>
+        
+        <view class="comments-list" wx:if="{{comments.length > 0}}">
+          <block wx:for="{{comments}}" wx:key="id">
+            <view class="comment-item">
+              <image class="comment-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+              <view class="comment-content">
+                <view class="comment-header">
+                  <view class="comment-author-info">
+                    <text class="comment-author">{{item.author}}</text>
+                    <text class="comment-reply-to" wx:if="{{item.replyTo}}">回复 @{{item.replyTo}}</text>
+                  </view>
+                  <view class="comment-actions">
+                    <text class="comment-action" data-id="{{item.id}}" data-author="{{item.author}}" bindtap="replyComment">回复</text>
+                    <text class="comment-action delete-action" wx:if="{{item.isMine}}" data-id="{{item.id}}" bindtap="deleteComment">删除</text>
+                  </view>
+                </view>
+                <text class="comment-text">{{item.content}}</text>
+              </view>
+            </view>
+          </block>
+        </view>
+        
+        <view class="no-comments" wx:else>
+          <text>暂无评论，快来发表第一条吧~</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+  
+  <!-- 底部评论输入框 -->
+  <view wx:if="{{post && !loading && !error}}" class="comment-input-bar">
+    <view class="reply-hint" wx:if="{{replyingTo}}">
+      <text>回复 @{{replyingTo}}</text>
+      <text class="cancel-reply" bindtap="cancelReply">取消</text>
+    </view>
+    <view class="comment-input-wrapper">
+      <input 
+        class="comment-input" 
+        placeholder="{{replyingTo ? '回复 @' + replyingTo + '...' : '写下你的评论...'}}" 
+        value="{{commentInput}}"
+        bindinput="handleCommentInput"
+        bindfocus="onCommentFocus"
+        bindblur="onCommentBlur"
+        confirm-type="send"
+        bindconfirm="submitComment"
+      ></input>
+      <button class="send-btn" bindtap="submitComment">发送      </button>
+    </view>
+  </view>
+  
+  <!-- 空状态 -->
+  <view wx:else class="empty-container">
+    <text>暂无数据</text>
+  </view>
+</view>
+

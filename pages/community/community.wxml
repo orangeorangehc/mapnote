@@ -1,6 +1,8 @@
-<scroll-view scroll-y class="community-scroll">
+<scroll-view scroll-y class="community-scroll" bindscrolltolower="onReachBottom" lower-threshold="100">
   <view class="community-page">
-    <view class="highlight-card" bindtap="openHighlight">
+    <view
+      class="highlight-card"
+      bindtap="openHighlight">
       <view class="highlight-left">
         <text class="hash">{{highlight.hash}}</text>
         <text class="title">{{highlight.title}}</text>
@@ -9,41 +11,26 @@
       <view class="highlight-badge">征集中</view>
     </view>
 
-    <view class="rank-card">
-      <view class="rank-header">
-        <text>旅人排行榜</text>
-        <text class="rank-sub">活跃度实时刷新</text>
-      </view>
-      <view class="rank-list">
-        <block wx:for="{{rankings}}" wx:key="id">
-          <view class="rank-item" data-id="{{item.id}}" bindtap="openRank">
-            <view class="rank-left">
-              <text class="medal medal-{{index}}">{{index + 1}}</text>
-              <image class="rank-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
-              <view class="rank-meta">
-                <text class="rank-name">{{item.name}}</text>
-                <text class="rank-desc">{{item.city}} · {{item.distance}}km</text>
-              </view>
-            </view>
-            <text class="rank-score">{{item.score}} pts</text>
-          </view>
-        </block>
-      </view>
-    </view>
-
     <view class="discussion-card">
       <view class="discussion-header">
         <text>讨论区</text>
         <text class="discussion-sub">加入主题互相安利</text>
       </view>
-      <view class="topic-list">
-        <block wx:for="{{topics}}" wx:key="id">
-          <view class="topic-chip" data-id="{{item.id}}" bindtap="openTopic">
-            <text class="topic-title">#{{item.title}}</text>
-            <text class="topic-desc">{{item.desc}}</text>
-            <text class="topic-meta">{{item.joined}}人参与</text>
+      <swiper class="topic-swiper" wx:if="{{topicPages.length > 0}}" indicator-dots="{{true}}" indicator-color="rgba(0,0,0,0.3)" indicator-active-color="#1f66ff" autoplay="{{false}}" interval="3000" duration="500" circular="{{true}}">
+        <swiper-item wx:for="{{topicPages}}" wx:key="index" wx:for-index="pageIndex">
+          <view class="topic-list">
+            <block wx:for="{{item}}" wx:key="id" wx:for-item="topic" wx:for-index="topicIndex">
+              <view class="topic-chip" data-id="{{topic.id}}" bindtap="openTopic">
+                <text class="topic-title">#{{topic.title}}</text>
+                <text class="topic-desc">{{topic.desc}}</text>
+                <text class="topic-meta">{{topic.joined}}人参与</text>
+              </view>
+            </block>
           </view>
-        </block>
+        </swiper-item>
+      </swiper>
+      <view wx:else class="topic-empty">
+        <text>暂无话题</text>
       </view>
     </view>
 
@@ -51,33 +38,40 @@
       <block wx:for="{{posts}}" wx:key="id">
         <view class="post-card" bindtap="openPost" data-id="{{item.id}}">
           <view class="post-header">
-            <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+          <view class="avatar-wrapper">
+              <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+            </view>
             <view class="meta">
-              <text class="author">{{item.author}}</text>
+            <text class="author">{{item.author}}</text>
               <text class="time">{{item.time}}</text>
             </view>
-            <text class="spot">{{item.spot}}</text>
+            <view class="post-stats-wrapper">
+              <view class="post-stats">
+                <text class="stat-item">👍 {{item.likes || 0}}</text>
+                <text class="stat-item">💬 {{item.comments || item.commentsCount || 0}}</text>
+              </view>
+              <view class="post-delete" wx:if="{{item.isMine}}" data-id="{{item.id}}" catchtap="deletePost">
+                <text class="delete-text">删除</text>
+              </view>
+            </view>
           </view>
-          <text class="mood">{{item.mood}}</text>
-          <scroll-view class="image-strip" scroll-x="true">
-            <image
-              wx:for="{{item.images}}"
-              wx:key="*this"
-              class="post-image"
-              src="{{item}}"
-              mode="aspectFill"
-            ></image>
-          </scroll-view>
+          <text class="mood">{{item.content || item.mood}}</text>
+          <image 
+            wx:if="{{item.images && item.images.length > 0}}" 
+            class="post-image" 
+            src="{{item.images[0]}}" 
+            mode="aspectFill"
+          ></image>
           <view class="post-tags">
             <text wx:for="{{item.tags}}" wx:key="*this" class="tag">#{{item}}</text>
-          </view>
-          <view class="post-actions">
-            <view class="action" data-id="{{item.id}}" bindtap="likePost">👍 {{item.likes}}</view>
-            <view class="action">💬 {{item.comments}}</view>
           </view>
         </view>
       </block>
     </view>
+  </view>
+  <!-- 悬浮的+号按钮 -->
+  <view class="floating-add-btn" bindtap="handleAddClick">
+    <view class="add-icon">+</view>
   </view>
 </scroll-view>
 

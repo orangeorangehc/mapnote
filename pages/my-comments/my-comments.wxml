@@ -1,0 +1,24 @@
+<view class="comments-page">
+  <scroll-view scroll-y class="list-box">
+    <block wx:if="{{myComments.length}}">
+      <block wx:for="{{myComments}}" wx:key="*this" wx:for-index="index">
+        <view class="card">
+          <view class="card-content-area" data-spot-id="{{item.spotId}}" data-comment-id="{{item.id}}" bindtap="openComment">
+            <view class="card-title">{{item.spotName}}</view>
+            <view class="card-content">{{item.content}}</view>
+            <view class="card-meta">
+              <view class="comment-rating" wx:if="{{item.rating > 0}}">
+                <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" wx:for-item="starNum" 
+                  class="star {{starNum <= item.rating ? 'active' : ''}}">★</text>
+              </view>
+              <text wx:if="{{item.createdAt}}">{{item.createdAt}}</text>
+            </view>
+          </view>
+          <button class="delete-btn" size="mini" data-id="{{item.id || item._id}}" data-spot-id="{{item.spotId}}" bindtap="deleteComment">删除</button>
+        </view>
+      </block>
+    </block>
+    <view class="empty" wx:else>暂无评论内容</view>
+  </scroll-view>
+</view>
+

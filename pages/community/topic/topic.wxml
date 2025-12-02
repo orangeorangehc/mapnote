@@ -1,0 +1,55 @@
+<scroll-view scroll-y class="topic-scroll" bindscrolltolower="onReachBottom" lower-threshold="100">
+  <view class="topic-page">
+    <view class="topic-hero">
+      <view class="hero-texts">
+        <text class="topic-hash">{{topicHash}}</text>
+        <text class="topic-title">{{topicTitle}}</text>
+        <text class="topic-desc">{{topicDesc}}</text>
+      </view>
+      <view class="hero-badge">征集中</view>
+    </view>
+
+    <view class="topic-feed">
+      <block wx:for="{{posts}}" wx:key="id">
+        <view class="topic-card" bindtap="openPost" data-id="{{item.id}}">
+          <view class="topic-header">
+        <view class="avatar-wrapper">
+              <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+            </view>
+            <view class="meta">
+          <text class="author">{{item.author}}</text>
+              <text class="time">{{item.time}}</text>
+            </view>
+            <view class="post-stats-wrapper">
+              <view class="post-stats">
+                <text class="stat-item">👍 {{item.likes || 0}}</text>
+                <text class="stat-item">💬 {{item.comments || item.commentsCount || 0}}</text>
+              </view>
+              <view class="post-delete" wx:if="{{item.isMine}}" data-id="{{item.id}}" catchtap="deletePost">
+                <text class="delete-text">删除</text>
+              </view>
+            </view>
+          </view>
+          <text class="content">{{item.content}}</text>
+          <image 
+            class="topic-image" 
+            wx:if="{{item.images && item.images.length > 0}}" 
+            src="{{item.images[0]}}" 
+            mode="aspectFill"
+          ></image>
+          <image 
+            class="topic-image" 
+            wx:elif="{{item.image}}" 
+            src="{{item.image}}" 
+            mode="aspectFill"
+          ></image>
+        </view>
+      </block>
+    </view>
+  </view>
+  <!-- 悬浮的+号按钮 -->
+  <view class="floating-add-btn" bindtap="handleAddClick">
+    <view class="add-icon">+</view>
+  </view>
+</scroll-view>
+

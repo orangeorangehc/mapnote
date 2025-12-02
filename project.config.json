@@ -1,6 +1,6 @@
 {
   "compileType": "miniprogram",
-  "libVersion": "trial",
+  "libVersion": "3.11.3",
   "packOptions": {
     "ignore": [],
     "include": []
@@ -36,6 +36,7 @@
     "tabIndent": "auto",
     "tabSize": 2
   },
-  "appid": "wxf11f573eae5064a0",
-  "simulatorPluginLibVersion": {}
+  "appid": "wxea65d8a61cc364b8",
+  "simulatorPluginLibVersion": {},
+  "cloudfunctionTemplateRoot": "cloudfunctionTemplate/"
 }

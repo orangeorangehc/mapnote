@@ -7,10 +7,18 @@
     "pages/favorites/favorites",
     "pages/community/community",
     "pages/profile/profile",
+    "pages/community/topic/topic",
+    "pages/publish/publish",
+    "pages/post-detail/post-detail",
     "pages/search/search",
     "pages/detail/detail",
     "pages/mark/mark",
-    "pages/comment/comment"
+    "pages/comment/comment",
+    "pages/edit/edit",
+    "pages/my-comments/my-comments",
+    "pages/my-markers/my-markers",
+    "pages/my-check-ins/my-check-ins",
+    "pages/my-posts/my-posts"
   ],
   "window": {
     "navigationBarTextStyle": "black",
@@ -31,12 +39,8 @@
         "text": "首页"
       },
       {
-        "pagePath": "pages/favorites/favorites",
-        "text": "收藏"
-      },
-      {
         "pagePath": "pages/community/community",
-        "text": "社区"
+        "text": "旅人圈"
       },
       {
         "pagePath": "pages/profile/profile",
@@ -55,5 +59,6 @@
   "style": "v2",
   "componentFramework": "glass-easel",
   "sitemapLocation": "sitemap.json",
-  "lazyCodeLoading": "requiredComponents"
+  "lazyCodeLoading": "requiredComponents",
+  "cloud": true
 }

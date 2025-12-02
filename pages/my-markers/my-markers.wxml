@@ -1,0 +1,18 @@
+<view class="markers-page">
+  <scroll-view scroll-y class="list-box">
+    <block wx:if="{{myMarkers.length}}">
+      <block wx:for="{{myMarkers}}" wx:key="id">
+        <view class="card" data-spot-id="{{item.spotId}}" bindtap="openMarker">
+          <view class="card-title">{{item.name}}</view>
+          <view class="card-content">{{item.desc}}</view>
+          <view class="card-meta">
+            <text>{{item.address || ''}}</text>
+            <text wx:if="{{item.createdAt}}">{{item.createdAt}}</text>
+          </view>
+        </view>
+      </block>
+    </block>
+    <view class="empty" wx:else>暂无自定义标记</view>
+  </scroll-view>
+</view>
+
